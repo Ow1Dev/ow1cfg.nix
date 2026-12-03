@@ -23,11 +23,22 @@
   perSystem = {
     pkgs,
     lib,
+    self',
     ...
   }: {
+    packages.scripts = pkgs.runCommand "shell-scripts" {src = ../../../scripts;} ''
+      mkdir -p "$out/bin"
+      for script in "$src"/*; do
+        [ -f "$script" ] || continue
+        name="''${script##*/}"
+        name="''${name%.sh}"
+        install -m 755 "$script" "$out/bin/$name"
+      done
+    '';
+
     packages.zsh = inputs.wrappers.wrappers.zsh.wrap {
       inherit pkgs;
-      runtimePkgs = [pkgs.devenv pkgs.fzf];
+      runtimePkgs = [pkgs.devenv pkgs.fzf self'.packages.scripts];
       zshrc.content = ''
         autoload -U compinit && compinit
         export EDITOR=nvim
