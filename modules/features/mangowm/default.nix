@@ -136,7 +136,7 @@
         bind =
           [
             "SUPER,r,reload_config"
-            "SUPER+SHIFT,l,spawn,${pkgs.lib.getExe self'.packages.nord-lock}"
+            "SUPER+SHIFT,l,spawn,${pkgs.lib.getExe self'.packages.noctalia} msg session lock"
             "SHIFT,Print,spawn_shell,${pkgs.lib.getExe self'.packages.screenshot} --area"
             "NONE,Print,spawn_shell,${pkgs.lib.getExe self'.packages.screenshot}"
 
