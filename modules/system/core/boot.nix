@@ -2,11 +2,21 @@
   flake.nixosModules.bootloader = {pkgs, ...}: {
     boot = {
       loader = {
+        systemd-boot.enable = false;
+
         efi = {
           canTouchEfiVariables = true;
+          efiSysMountPoint = "/boot";
         };
-        systemd-boot.enable = true;
+
+        grub = {
+          enable = true;
+          efiSupport = true;
+          device = "nodev";
+          useOSProber = true;
+        };
       };
+
       kernelPackages = pkgs.linuxPackages_latest;
     };
   };
