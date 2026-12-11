@@ -9,6 +9,7 @@
       ow1workstationConfiguration
       development
       localsend
+      gaming
     ];
   };
 }

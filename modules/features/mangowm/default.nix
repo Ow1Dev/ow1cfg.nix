@@ -159,8 +159,11 @@
             "ALT+SHIFT,h,exchange_client,left"
             "ALT+SHIFT,l,exchange_client,right"
 
-            "SUPER,f,togglemaximizescreen"
-            "SUPER,space,togglefloating"
+            "SUPER,f,togglefullscreen"
+            "SUPER+SHIFT,f,togglemaximizescreen"
+            "SUPER+CTRL,f,togglefakefullscreen"
+
+            "SUPER,t,togglefloating"
 
             "SUPER+SHIFT,q,quit"
             "SUPER,q,killclient"
